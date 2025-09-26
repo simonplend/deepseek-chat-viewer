@@ -1,5 +1,13 @@
 import type { Conversation, MappingItem, Fragment } from '../types';
 import { marked } from 'marked';
+import hljs from 'highlight.js';
+
+marked.setOptions({
+    highlight: function(code, lang) {
+        const language = hljs.getLanguage(lang) ? lang : 'plaintext';
+        return hljs.highlight(code, { language }).value;
+    }
+});
 
 class ConversationView extends HTMLElement {
     private conversation: Conversation | null = null;

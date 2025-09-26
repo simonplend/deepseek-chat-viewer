@@ -1,4 +1,5 @@
 import './style.css';
+import 'highlight.js/styles/atom-one-dark.css';
 import './components/conversation-list';
 import './components/conversation-view';
 import type { Conversation } from './types';
